@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.uniquindio.empresatransporte.proyecto_final_daniel_morales_sebastian_vargas.controller.RepartidorController"
+            prefWidth="600" prefHeight="420">
+
+    <children>
+        <Label text="ID Repartidor:" layoutX="20" layoutY="20"/>
+        <TextField fx:id="txtId" layoutX="130" layoutY="20"/>
+
+        <Label text="Zona:" layoutX="20" layoutY="60"/>
+        <TextField fx:id="txtZona" layoutX="130" layoutY="60"/>
+
+        <Label text="Disponibilidad:" layoutX="20" layoutY="100"/>
+        <TextField fx:id="txtDisponibilidad" layoutX="130" layoutY="100"/>
+
+        <Label text="Activo (true/false):" layoutX="20" layoutY="140"/>
+        <TextField fx:id="txtEstado" layoutX="150" layoutY="140"/>
+
+        <Button text="Agregar" layoutX="350" layoutY="20" onAction="#agregar"/>
+        <Button text="Actualizar" layoutX="350" layoutY="60" onAction="#actualizar"/>
+        <Button text="Eliminar" layoutX="350" layoutY="100" onAction="#eliminar"/>
+
+        <Label text="Asignar Envío:" layoutX="20" layoutY="180"/>
+        <ComboBox fx:id="cmbEnvios" layoutX="130" layoutY="180" prefWidth="200"/>
+        <Button text="Asignar" layoutX="350" layoutY="180" onAction="#asignarEnvio"/>
+
+        <TableView fx:id="tablaRepartidores"
+                   layoutX="20" layoutY="220"
+                   prefWidth="550" prefHeight="160">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="100"/>
+                <TableColumn fx:id="colZona" text="Zona" prefWidth="100"/>
+                <TableColumn fx:id="colDisp" text="Disponibilidad" prefWidth="150"/>
+                <TableColumn fx:id="colEstado" text="Activo" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <Button text="Volver" layoutX="20" layoutY="390" onAction="#volverAlMenuAdmin"/>
+    </children>
+</AnchorPane>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniquindio.empresatransporte.proyecto_final_daniel_morales_sebastian_vargas.controller.AdminMenuController"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="500" prefHeight="300"
+      style="-fx-background-color: #f8f9fa;">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Panel de Administración"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <Button text="Usuarios"
+            prefWidth="200"
+            onAction="#abrirUsuarios"/>
+
+    <Button text="Repartidores"
+            prefWidth="200"
+            onAction="#abrirRepartidores"/>
+
+    <Button text="Estadísticas"
+            prefWidth="200"
+            onAction="#abrirEstadisticas"/>
+
+</VBox>

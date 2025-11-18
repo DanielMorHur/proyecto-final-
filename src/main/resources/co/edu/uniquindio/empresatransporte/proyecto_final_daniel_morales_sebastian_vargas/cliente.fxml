@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.uniquindio.empresatransporte.proyecto_final_daniel_morales_sebastian_vargas.controller.ClienteController"
+            prefWidth="600" prefHeight="400"
+            style="-fx-background-color: #f5f5f5;">
+
+    <children>
+        <VBox alignment="TOP_CENTER" spacing="15" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="50"
+              AnchorPane.rightAnchor="50" AnchorPane.bottomAnchor="20">
+            <children>
+                <Label text="Gestión de Perfil del Cliente"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+                <Separator prefWidth="400"/>
+                <GridPane hgap="10" vgap="15" alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+                        <ColumnConstraints halignment="LEFT" minWidth="250"/>
+                    </columnConstraints>
+                    <children>
+                        <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtNombre" promptText="Ingrese su nombre completo"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Correo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCorreo" promptText="ejemplo@correo.com"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Teléfono:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTelefono" promptText="3000000000"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Calle:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCalle" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Ciudad:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCiudad" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </children>
+                </GridPane>
+                <HBox alignment="CENTER" spacing="10">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <children>
+                        <Button text="Guardar Cambios"
+                                fx:id="btnGuardar"
+                                onAction="#guardarCambios"
+                                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 16;"/>
+                        <Button text="Cerrar Sesión"
+                                fx:id="btnCerrarSesion"
+                                onAction="#cerrarSesion"
+                                style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 16;"/>
+                        <Button text="Cotizar Envío" onAction="#abrirVistaCotizar"/>
+
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

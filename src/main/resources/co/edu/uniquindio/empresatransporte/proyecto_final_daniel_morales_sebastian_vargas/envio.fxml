@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.uniquindio.empresatransporte.proyecto_final_daniel_morales_sebastian_vargas.controller.EnvioController"
+            prefWidth="650" prefHeight="520"
+            style="-fx-background-color: #f8f9fa;">
+
+    <children>
+        <VBox alignment="TOP_CENTER" spacing="15"
+              AnchorPane.topAnchor="20" AnchorPane.leftAnchor="30"
+              AnchorPane.rightAnchor="30" AnchorPane.bottomAnchor="20">
+
+            <Label text="Solicitud de Envío"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+            <Separator prefWidth="500"/>
+
+            <GridPane hgap="15" vgap="12" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="180"/>
+                    <ColumnConstraints halignment="LEFT" minWidth="300"/>
+                </columnConstraints>
+
+                <children>
+                    <Label text="ID de Envío:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblIdEnvio" text="(Generado automáticamente)"
+                           style="-fx-text-fill: #6c757d;"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Estado actual:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblEstado" text="Pendiente"
+                           style="-fx-text-fill: #007bff; -fx-font-weight: bold;"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Origen:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtOrigen" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Destino:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtDestino" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Peso (kg):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPeso" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Volumen (m³):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtVolumen" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="Servicios adicionales:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <VBox spacing="5" GridPane.rowIndex="6" GridPane.columnIndex="1">
+                        <children>
+                            <CheckBox fx:id="chkSeguro" text="Seguro"/>
+                            <CheckBox fx:id="chkFragil" text="Frágil"/>
+                            <CheckBox fx:id="chkFirma" text="Firma requerida"/>
+                            <CheckBox fx:id="chkPrioridad" text="Prioridad alta"/>
+                        </children>
+                    </VBox>
+                </children>
+            </GridPane>
+
+            <HBox alignment="CENTER" spacing="15">
+                <Button text="Calcular Costo"
+                        onAction="#calcularCosto"
+                        style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Pagar Envío"
+                        onAction="#pagarEnvio"
+                        style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <HBox alignment="CENTER" spacing="15">
+                <Button text="Consultar Envíos" onAction="#consultarEnvios"
+                        style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Descargar Reportes" onAction="#descargarReportes"
+                        style="-fx-background-color: #ffc107; -fx-text-fill: black; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <HBox alignment="CENTER" spacing="15">
+                <Button text="Volver al Menú" onAction="#volverAlMenu"
+                        style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <Label fx:id="lblResultado"
+                   style="-fx-font-size: 16px; -fx-text-fill: #2d3436; -fx-font-weight: bold;"
+                   text="Ingrese los datos del envío para calcular el costo."/>
+            <Label fx:id="lblCosto"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1b6ca8;"
+                   text="Costo: $0.00"/>
+        </VBox>
+    </children>
+</AnchorPane>

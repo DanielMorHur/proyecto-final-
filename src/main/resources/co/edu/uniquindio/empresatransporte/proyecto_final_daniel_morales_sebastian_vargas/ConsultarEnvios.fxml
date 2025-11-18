@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.uniquindio.empresatransporte.proyecto_final_daniel_morales_sebastian_vargas.controller.ConsultarEnviosController"
+            prefWidth="700" prefHeight="500">
+
+    <children>
+        <VBox spacing="15" alignment="TOP_CENTER"
+              AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20">
+
+            <Label text="Historial de Envíos"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="tablaEnvios" prefHeight="350" prefWidth="650">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                    <TableColumn fx:id="colPeso" text="Peso" prefWidth="80"/>
+                    <TableColumn fx:id="colVolumen" text="Volumen" prefWidth="80"/>
+                    <TableColumn fx:id="colCosto" text="Costo" prefWidth="100"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="160"/>
+                </columns>
+            </TableView>
+            <Button text="Rastrear Envío"
+                    onAction="#rastrearEnvio"
+                    style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
+            <Button text="Volver" onAction="#volver"
+                    style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </VBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.uniquindio.empresatransporte.proyecto_final_daniel_morales_sebastian_vargas.controller.PagosController"
+            prefWidth="450" prefHeight="380"
+            style="-fx-background-color: #f8f9fa;">
+
+    <children>
+        <VBox alignment="TOP_CENTER" spacing="15"
+              AnchorPane.topAnchor="20" AnchorPane.leftAnchor="30"
+              AnchorPane.rightAnchor="30" AnchorPane.bottomAnchor="20">
+
+            <Label text="Método de Pago"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+            <Separator/>
+
+            <VBox spacing="10">
+                <children>
+
+                    <RadioButton fx:id="rbTarjeta"
+                                 text="Tarjeta de crédito / débito"
+                                 onAction="#seleccionarMetodoPago"/>
+
+                    <RadioButton fx:id="rbContraEntrega"
+                                 text="Contra entrega"
+                                 onAction="#seleccionarMetodoPago"/>
+
+                </children>
+            </VBox>
+
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <children>
+
+                    <Label text="Número de tarjeta:"/>
+                    <TextField fx:id="txtNumeroTarjeta" promptText="1234 5678 9012 3456"/>
+
+                    <Label text="CVC:"/>
+                    <TextField fx:id="txtCVC" promptText="123"/>
+
+                    <Label text="Fecha de expiración:"/>
+                    <TextField fx:id="txtExpiracion" promptText="MM/AA"/>
+
+                </children>
+            </VBox>
+
+            <Button text="Confirmar Pago"
+                    onAction="#confirmarPago"
+                    style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Button text="Volver"
+                    onAction="#volver"
+                    style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Label fx:id="lblResultado"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"
+                   text="Seleccione un método de pago."/>
+
+        </VBox>
+    </children>
+
+</AnchorPane>
